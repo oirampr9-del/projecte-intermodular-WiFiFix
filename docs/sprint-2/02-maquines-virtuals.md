@@ -6,7 +6,7 @@ Les cinc VMs s'han creat en VirtualBox 7.2.16 al PC de Ferran amb discos VDI din
 |---|---|---|---:|---:|---:|---|
 | SRV-COM | Encaminament i Kea | Ubuntu Server 24.04.5 LTS | 2 GiB (temporal) | 1 | 15 GiB | Instal·lat i verificat: sessió iniciada com a `batoi`, nom `srv-com` (14/12/2026) |
 | SRV-LAN | Servidor intern | Windows Server 2025 Standard Evaluation (experiència d'escriptori) | 3 GiB | 2 | 50 GiB | Instal·lat i amb sessió iniciada (vegeu avall) |
-| PC-ADM | Client d'administració | Windows 11 25H2 | 4 GiB | 2 | 64 GiB | ISO muntada, EFI i TPM 2.0 |
+| PC-ADM | Client d'administració | Windows 10 22H2 Pro (canvi respecte al pla: vegeu l'apartat de PC-ADM) | 4 GiB | 2 | 64 GiB | ISO muntada i firmware BIOS |
 | PT-TEC01 | Client tècnic | Linux Mint 22.3 Cinnamon | 2 GiB | 2 | 25 GiB | Instal·lat i verificat: sessió iniciada com a `batoi`, nom `pt-tec01` (14/12/2026) |
 | WEB-01 | Servidor de la DMZ | Ubuntu Server 24.04.5 LTS | 2 GiB (durant la instal·lació) | 1 | 15 GiB | Instal·lat i verificat: sessió iniciada com a `batoi`, nom `web-01` (14/12/2026) |
 
@@ -126,3 +126,24 @@ L'instal·lador gràfic de Linux Mint (idioma English, teclat Spanish) es va fer
 *Després de reiniciar i expulsar la ISO, el sistema arrenca al login amb el nom `pt-tec01` i l'usuari `batoi`.*
 
 **Resultat verificat:** amb la sessió iniciada, `hostname` = `pt-tec01` i `whoami` = `batoi` (captura a [05](05-dhcp.md)). La zona horària va quedar a New York perquè l'instal·lador només permet triar-la amb ratolí; no afecta el treball i es registra a [07](07-seguiment-incidencies.md).
+
+
+## PC-ADM: desviació de Windows 11 a Windows 10
+
+El pla preveia Windows 11 25H2. La ISO no arrenca a VirtualBox 7.2.16: en EFI mostra l'error `0xc000000d` del BCD i en BIOS el `0x80070001 - 0x4002C` de l'instal·lador, tot i desactivar Secure Boot, reiniciar la NVRAM i provar el salt dels requisits. Per no bloquejar el sprint s'ha instal·lat **Windows 10 22H2 Pro** (BIOS, 4 GiB, 2 vCPU, disc de 64 GiB, targeta a `wififix-lan`). Els requisits de la pràctica (client Windows a la LAN amb DHCP) es mantenen.
+
+![Error del BCD de Windows 11](../../img/sprint-2/pc-adm-win11-error-bcd.png)
+
+*Error de l'arrencada UEFI de la ISO de Windows 11.*
+
+![Error de l'instal·lador de Windows 11](../../img/sprint-2/pc-adm-win11-error-instalador.png)
+
+*Error de l'instal·lador en mode BIOS.*
+
+![Instal·lant Windows 10](../../img/sprint-2/pc-adm-win10-instalant.png)
+
+*Windows 10 preparant els fitxers d'instal·lació.*
+
+![Compte local a Windows 10](../../img/sprint-2/pc-adm-win10-compte-local.png)
+
+*Sense Internet es crea un compte local `batoi`. La contrasenya la posa Ferran i no es desa enlloc.*
