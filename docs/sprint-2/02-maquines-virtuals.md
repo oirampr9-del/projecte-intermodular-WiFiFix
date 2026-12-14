@@ -4,7 +4,7 @@ Les cinc VMs s'han creat en VirtualBox 7.2.16 al PC de Ferran amb discos VDI din
 
 | VM | Funció | Sistema previst | RAM | vCPU | Disc | Estat |
 |---|---|---|---:|---:|---:|---|
-| SRV-COM | Encaminament i Kea | Ubuntu Server 24.04.5 LTS | 2 GiB (temporal) | 1 | 15 GiB | Instal·lat; arrenca fins al login (sessió pendent de validar) |
+| SRV-COM | Encaminament i Kea | Ubuntu Server 24.04.5 LTS | 2 GiB (temporal) | 1 | 15 GiB | Instal·lat i verificat: sessió iniciada com a `batoi`, nom `srv-com` (14/12/2026) |
 | SRV-LAN | Servidor intern | Windows Server 2025 Standard Evaluation (experiència d'escriptori) | 3 GiB | 2 | 50 GiB | Instal·lat i amb sessió iniciada (vegeu avall) |
 | PC-ADM | Client d'administració | Windows 11 25H2 | 4 GiB | 2 | 64 GiB | ISO muntada, EFI i TPM 2.0 |
 | PT-TEC01 | Client tècnic | Linux Mint 22.3 Cinnamon | 2 GiB | 2 | 25 GiB | ISO muntada |
@@ -65,3 +65,11 @@ Nota de recursos: l'instal·lador d'Ubuntu Server va fallar dues vegades amb nom
 ![Primera arrencada de SRV-COM amb el prompt de login](../../img/sprint-2/srv-com-primer-arrencada.png)
 
 *SRV-COM arrencat després de la instal·lació; el login encara no s'ha validat.*
+
+## Actualització 14/12/2026
+
+SRV-COM s'ha reprès des de l'estat desat. S'hi ha iniciat sessió com a `batoi`, el nom és `srv-com` (`hostnamectl`) i, després de configurar les interfícies i reiniciar, les tres NIC apareixen amb el nom i la IP previstos (vegeu [04](04-servidor-comunicacions.md)). Es manté a **2 GiB de RAM**: és el valor amb què va instal·lar-se i va bé amb les tres interfícies; el pla inicial deia 1 GiB (desviació registrada a [07](07-seguiment-incidencies.md)).
+
+![SRV-COM: hostname, whoami i interfícies després del reinici](../../img/sprint-2/srv-com-interficies-despres-reinici.png)
+
+*SRV-COM: `hostname` = `srv-com`, `whoami` = `batoi` i les tres interfícies amb les MAC d'VirtualBox.*
