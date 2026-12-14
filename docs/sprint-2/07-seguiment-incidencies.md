@@ -25,7 +25,28 @@
 | 14/12/2026 | PC-ADM | La VM no trobava la ISO (ruta errònia) i VirtualBox mantenia el bloqueig | El nom del fitxer no coincidia i hi havia un diàleg obert | Ferran: tancar el diàleg; Claude: adjuntar la ISO correcta | La VM arrenca l'instal·lador | No cal |
 
 
-La LAN i la DMZ de VirtualBox ja estan assignades segons la SA1. Queda pendent verificar les IP dins dels sistemes, el reenviament, les concessions i la connectivitat. Les aportacions efectives de Ferran i Mario i la captura final de Trello es registraran quan es complete el laboratori.
+## Revisió final del Sprint 2 (14/12/2026)
+
+**Què funciona, comprovat amb captures ([document 06](06-proves-connectivitat.md)):**
+- Les cinc VMs arranquen, tenen el nom correcte i permeten iniciar sessió.
+- SRV-COM té tres interfícies fixades per MAC (`wan0` NAT, `lan0` 192.168.36.1, `dmz0` 172.16.36.1) i el reenviament IPv4 persisteix després de reiniciar.
+- Kea dona IP només a la LAN (rang .100–149): PT-TEC01 va rebre .100 i PC-ADM .101. Després de reiniciar SRV-COM, PC-ADM va tornar a obtenir IP sense tocar res al servidor.
+- Els clients arriben a SRV-COM, a SRV-LAN i a WEB-01 (DMZ) a través de SRV-COM, amb TTL 63 i `tracert` per `192.168.36.1`.
+
+**Què queda pendent o limitat:**
+- Comunicar al professorat el canvi de Windows 11 a Windows 10 i anotar ací la data i l'acord.
+- No hi ha confirmació del professor sobre versions de SO, llicències d'avaluació de Windows ni l'ús de l'amfitrió ([document 01](01-pla-intervencio.md), apartat 6).
+- No s'ha provat que el DHCP no responga a la DMZ més enllà de la configuració (Kea només escolta `lan0`) ni la sortida a Internet dels clients, que no es demana en aquest sprint.
+- La zona horària de PT-TEC01 està a New York i els rellotges de les VMs no estan sincronitzats; no afecta cap prova.
+- Comprovar que el repositori és privat o que el professorat hi té accés abans de lliurar.
+
+**Canvis respecte a la SA1 i al pla:** DHCP a SRV-COM i no a SRV-LAN, SRV-LAN amb Windows Server, dos clients de prova en lloc de sis, sense DNS anunciat en aquest sprint, PC-ADM amb Windows 10, i les RAM indicades al [document 01](01-pla-intervencio.md), apartat 11.
+
+**Aportació de cada membre:** pendent que Ferran i Mario escriguen ací, cadascun, què ha fet en el Sprint 2. No s'ha omplit per no atribuir feina que no consta.
+
+**Temps lectiu:** la columna de la taula està pendent de registrar pels dos membres; no es pot deduir dels commits.
+
+**Trello:** captura final del tauler pendent de fer en acabar de moure les targetes.
 
 ![Targeta de màquines virtuals en procés](../../img/sprint-2/trello-seguiment.png)
 
