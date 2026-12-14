@@ -114,4 +114,16 @@ Abans de Kea, PT-TEC01 només tenia IPv6 link-local i cap ruta IPv4. Després de
 
 ### Client Windows (PC-ADM)
 
-Pendent: PC-ADM encara no està instal·lat. Es documentarà quan s'hi facen `ipconfig /release`, `/renew` i `/all`.
+PC-ADM (Windows 10 22H2, vegeu la desviació al document 02) té la targeta en DHCP i va rebre `192.168.36.101/24` amb passarel·la i servidor DHCP `192.168.36.1`. Després de `ipconfig /release` i `ipconfig /renew` va mantindre la mateixa adreça i la concessió es va renovar 1 hora. Al CSV de Kea apareix amb la MAC `08:00:27:82:b4:41`. El DHCP no anuncia servidors DNS (decisió del Sprint 2); les `fec0:…` que mostra Windows són adreces automàtiques d'IPv6, no vénen de Kea.
+
+![ipconfig /all a PC-ADM](../../img/sprint-2/pc-adm-ipconfig-dhcp.png)
+
+*Windows 10 amb la IP de Kea.*
+
+![Renovació de la concessió](../../img/sprint-2/pc-adm-ipconfig-renew.png)
+
+*Després d'alliberar i renovar.*
+
+![Concessions de Kea](../../img/sprint-2/srv-com-concessions-pc-adm.png)
+
+*El CSV de Kea amb PT-TEC01 (.100) i PC-ADM (.101).*
