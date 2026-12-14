@@ -8,7 +8,7 @@ Les cinc VMs s'han creat en VirtualBox 7.2.16 al PC de Ferran amb discos VDI din
 | SRV-LAN | Servidor intern | Windows Server 2025 Standard Evaluation (experiència d'escriptori) | 3 GiB | 2 | 50 GiB | Instal·lat i amb sessió iniciada (vegeu avall) |
 | PC-ADM | Client d'administració | Windows 11 25H2 | 4 GiB | 2 | 64 GiB | ISO muntada, EFI i TPM 2.0 |
 | PT-TEC01 | Client tècnic | Linux Mint 22.3 Cinnamon | 2 GiB | 2 | 25 GiB | ISO muntada |
-| WEB-01 | Servidor de la DMZ | Ubuntu Server 24.04.5 LTS | 1 GiB | 1 | 15 GiB | ISO muntada |
+| WEB-01 | Servidor de la DMZ | Ubuntu Server 24.04.5 LTS | 2 GiB (durant la instal·lació) | 1 | 15 GiB | Instal·lat i verificat: sessió iniciada com a `batoi`, nom `web-01` (14/12/2026) |
 
 S'han verificat set MAC virtuals diferents. Cal capturar una sessió iniciada en cada SO amb `hostname` i `whoami`. SRV-LAN es prepara amb IP fixa. L'Active Directory correspon al Sprint 3.
 
@@ -73,3 +73,38 @@ SRV-COM s'ha reprès des de l'estat desat. S'hi ha iniciat sessió com a `batoi`
 ![SRV-COM: hostname, whoami i interfícies després del reinici](../../img/sprint-2/srv-com-interficies-despres-reinici.png)
 
 *SRV-COM: `hostname` = `srv-com`, `whoami` = `batoi` i les tres interfícies amb les MAC d'VirtualBox.*
+
+### Instal·lació de WEB-01 (14/12/2026)
+
+Com que a SRV-COM l'instal·lador va morir per OOM amb 1 GiB, WEB-01 s'ha pujat a **2 GiB** abans d'instal·lar (decisió preventiva; el pla en preveia 1 GiB). Decisions de l'instal·lador: idioma i teclat Español, Ubuntu Server estàndard, disc de 15 GB amb LVM (`/` 10 GB i `/boot` 1,75 GB), nom `web-01`, usuari `batoi` i servidor OpenSSH.
+
+Dos fets observats durant la instal·lació que confirmen el disseny de la DMZ:
+
+- Abans de posar la IP, l'instal·lador va indicar *autoconfiguration failed*: **a la DMZ no hi ha cap servidor DHCP**, com demana l'enunciat.
+- La prova del mirall d'Ubuntu va fallar: WEB-01 no té eixida a Internet, perquè SRV-COM només encamina i no fa NAT per als clients. La instal·lació va continuar només amb els paquets de la ISO.
+
+![WEB-01: l'instal·lador no troba DHCP a la DMZ](../../img/sprint-2/web-01-instalador-sense-dhcp.png)
+
+*L'adaptador de WEB-01 (`enp0s3`, MAC 08:00:27:7c:14:79) no obté IP automàtica a `wififix-dmz`.*
+
+![WEB-01: IP manual a l'instal·lador](../../img/sprint-2/web-01-instalador-ip-manual.png)
+
+*IP fixa de la DMZ: subxarxa 172.16.36.0/24, adreça 172.16.36.10 i passarel·la 172.16.36.1, sense DNS.*
+
+![WEB-01: prova del mirall sense Internet](../../img/sprint-2/web-01-instalador-mirall-sense-internet.png)
+
+*El mirall `archive.ubuntu.com` no es pot resoldre des de la DMZ; és el comportament esperat sense NAT.*
+
+![WEB-01: particions](../../img/sprint-2/web-01-instalador-particions.png)
+
+*Esquema de particions de WEB-01 (LVM, `/` 10 GB i `/boot` 1,75 GB).*
+
+![WEB-01: instal·lació completa](../../img/sprint-2/web-01-instalacio-completa.png)
+
+*Final de la instal·lació, amb OpenSSH inclòs.*
+
+**Resultat verificat:** després de reiniciar (amb la ISO expulsada), WEB-01 arrenca al login i s'hi inicia sessió com a `batoi`. `hostnamectl` mostra `web-01`, i `ip -br address` mostra `enp0s3` amb `172.16.36.10/24` i MAC `08:00:27:7c:14:79`, la mateixa que té assignada VirtualBox.
+
+![WEB-01: hostname, whoami i adreces](../../img/sprint-2/web-01-hostname-whoami-adreces.png)
+
+*WEB-01: `hostname` = `web-01`, `whoami` = `batoi` i IP 172.16.36.10/24 a `enp0s3`.*

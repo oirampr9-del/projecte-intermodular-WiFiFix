@@ -6,6 +6,7 @@
 |---|---|---|---|---|
 | 23/11/2026 | Preparar amfitrió i començar les VMs | Cinc VMs registrades, set MAC diferents i dues xarxes internes assignades. Arrancada dels instal·ladors de SRV-COM i SRV-LAN; SRV-LAN instal·lat amb nom i IP fixa verificats; SRV-COM instal·lat i arrencant fins al login; màquines desades a final de sessió | Pendent de registrar per l'equip | Instal·lació i validació dels SO, configuració, DHCP i proves |
 | 14/12/2026 | Represa del laboratori i configuració de SRV-COM | SRV-COM tornada de l'estat desat; sessió iniciada (`srv-com` / `batoi`); netplan amb `wan0`, `lan0` i `dmz0` per MAC; reenviament IPv4 persistent; reinici i comprovació d'interfícies, rutes i ping a 10.0.2.2 | Pendent de registrar per l'equip | WEB-01, PT-TEC01, PC-ADM, Kea DHCP i proves |
+| 14/12/2026 | Instal·lació de WEB-01 | WEB-01 instal·lat (Ubuntu Server 24.04.5, 2 GiB durant la instal·lació), IP fixa 172.16.36.10/24, sessió iniciada com a `batoi` i ping 4/4 a 172.16.36.1 | Pendent de registrar per l'equip | PT-TEC01, PC-ADM, Kea DHCP i proves |
 
 | Data | Equip o tasca | Problema o desviació | Causa identificada | Intervenció i responsable | Comprovació final | Comunicació al professorat |
 |---|---|---|---|---|---|---|
@@ -13,6 +14,8 @@
 | 23/11/2026 | SRV-LAN | Pantalla negra després de «Loading files…» | No era un error: la ISO d'8 GB tardava a carregar l'assistent | Ferran: es revisa la configuració d'arrencada (correcta) i s'espera la càrrega | L'assistent apareix i la instal·lació avança | No cal |
 | 23/11/2026 | SRV-COM | Instal·lador d'Ubuntu falla dues vegades a «configuring apt» | El registre del nucli mostra l'OOM killer matant `apt-check`: 1 GiB de RAM és insuficient per a l'instal·lador | Ferran: pujar SRV-COM a 2 GiB temporalment i repetir la instal·lació | Amb 2 GiB la instal·lació acaba i el sistema arrenca fins al login | No cal de moment |
 | 23/11/2026 | SRV-COM | ISO no muntada i arrencada per disquet | La VM s'havia creat sense suport d'instal·lació | Ferran: muntar la ISO d'Ubuntu Server 24.04.5 i posar el DVD com a primer dispositiu | L'instal·lador arrenca | No cal |
+| 14/12/2026 | WEB-01 | El mirall d'Ubuntu falla durant la instal·lació | La DMZ no té eixida a Internet: SRV-COM només encamina i no fa NAT per als clients | Ferran: continuar la instal·lació només amb els paquets de la ISO | Instal·lació completa i sistema arrencat; no calen paquets addicionals en aquest sprint | No cal |
+| 14/12/2026 | WEB-01 | RAM prevista (1 GiB) insuficient per a l'instal·lador | Mateix cas que SRV-COM el 23/11: l'instal·lador d'Ubuntu necessita 2 GiB | Ferran: pujar WEB-01 a 2 GiB abans d'instal·lar (mesura preventiva) | Instal·lació sense errors | No cal |
 
 
 La LAN i la DMZ de VirtualBox ja estan assignades segons la SA1. Queda pendent verificar les IP dins dels sistemes, el reenviament, les concessions i la connectivitat. Les aportacions efectives de Ferran i Mario i la captura final de Trello es registraran quan es complete el laboratori.
