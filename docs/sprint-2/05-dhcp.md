@@ -127,3 +127,7 @@ PC-ADM (Windows 10 22H2, vegeu la desviació al document 02) té la targeta en D
 ![Concessions de Kea](../../img/sprint-2/srv-com-concessions-pc-adm.png)
 
 *El CSV de Kea amb PT-TEC01 (.100) i PC-ADM (.101).*
+
+### Cap altre DHCP a la LAN ni a la DMZ
+
+`VBoxManage list dhcpservers` a l'amfitrió només mostra servidors DHCP de xarxes *host-only* (`HostInterfaceNetworking-vboxnet0` a `vboxnet4`, i només el primer està activat). No n'hi ha cap per a les xarxes internes `wififix-lan` ni `wififix-dmz`, així que l'únic DHCP de la LAN és Kea a SRV-COM, que escolta només `lan0`. Els adaptadors també ho confirmen: SRV-LAN, PC-ADM i PT-TEC01 estan a `wififix-lan`, WEB-01 a `wififix-dmz`, i només SRV-COM té un adaptador NAT.
