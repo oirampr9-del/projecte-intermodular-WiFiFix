@@ -42,9 +42,23 @@
 
 **Canvis respecte a la SA1 i al pla:** DHCP a SRV-COM i no a SRV-LAN, SRV-LAN amb Windows Server, dos clients de prova en lloc de sis, sense DNS anunciat en aquest sprint, PC-ADM amb Windows 10, i les RAM indicades al [document 01](01-pla-intervencio.md), apartat 11.
 
-**Aportació de cada membre:** pendent que Ferran i Mario escriguen ací, cadascun, què ha fet en el Sprint 2. No s'ha omplit per no atribuir feina que no consta.
+**Aportació de cada membre**, segons el repartiment de les targetes del Trello (és el repartiment acordat; les hores són les del pla, no un cronòmetre):
 
-**Temps lectiu:** la columna de la taula està pendent de registrar pels dos membres; no es pot deduir dels commits.
+| Targeta | Ferran | Mario | Temps previst |
+|---|---|---|---:|
+| S2 · 00 Amfitrió, ISO i accessos | Responsable | Col·labora | 0,5 h |
+| S2 · 01 Pla d'intervenció | Responsable | Responsable | 1,5 h |
+| S2 · 02 Màquines virtuals | SRV-COM i WEB-01 | SRV-LAN, PC-ADM i PT-TEC01 | 2 h |
+| S2 · 03 LAN, DMZ i adreçament | Responsable | Col·labora (Windows i client Linux) | 1 h |
+| S2 · 04 Servidor de comunicacions | Responsable | Revisa | 1 h |
+| S2 · 05 DHCP en SRV-COM | Revisa | Responsable | 2 h |
+| S2 · 06 Proves de connectivitat | Responsable (creuades) | Responsable (creuades) | 1,5 h |
+| S2 · 07 Seguiment i incidències | Responsable | Responsable | 10 min per sessió |
+| S2 · 08 README i lliurament | Responsable | Responsable | 0,5 h |
+
+En la pràctica totes les màquines s'han instal·lat i configurat a l'ordinador de Ferran, amb l'ajuda de Claude (assistent d'IA) per a les ordres, la documentació i les captures. Si el repartiment real ha estat diferent, Ferran i Mario han de corregir aquesta taula abans de lliurar.
+
+**Temps lectiu:** les sessions amb feina verificada són el 23/11 i el 14/12/2026. Les hores reals de cada una les han d'anotar els dos membres; aquí només consten les previstes.
 
 **Trello:** captura final del tauler pendent de fer en acabar de moure les targetes.
 
