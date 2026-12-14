@@ -7,7 +7,7 @@ Les cinc VMs s'han creat en VirtualBox 7.2.16 al PC de Ferran amb discos VDI din
 | SRV-COM | Encaminament i Kea | Ubuntu Server 24.04.5 LTS | 2 GiB (temporal) | 1 | 15 GiB | Instal·lat i verificat: sessió iniciada com a `batoi`, nom `srv-com` (14/12/2026) |
 | SRV-LAN | Servidor intern | Windows Server 2025 Standard Evaluation (experiència d'escriptori) | 3 GiB | 2 | 50 GiB | Instal·lat i amb sessió iniciada (vegeu avall) |
 | PC-ADM | Client d'administració | Windows 11 25H2 | 4 GiB | 2 | 64 GiB | ISO muntada, EFI i TPM 2.0 |
-| PT-TEC01 | Client tècnic | Linux Mint 22.3 Cinnamon | 2 GiB | 2 | 25 GiB | ISO muntada |
+| PT-TEC01 | Client tècnic | Linux Mint 22.3 Cinnamon | 2 GiB | 2 | 25 GiB | Instal·lat i verificat: sessió iniciada com a `batoi`, nom `pt-tec01` (14/12/2026) |
 | WEB-01 | Servidor de la DMZ | Ubuntu Server 24.04.5 LTS | 2 GiB (durant la instal·lació) | 1 | 15 GiB | Instal·lat i verificat: sessió iniciada com a `batoi`, nom `web-01` (14/12/2026) |
 
 S'han verificat set MAC virtuals diferents. Cal capturar una sessió iniciada en cada SO amb `hostname` i `whoami`. SRV-LAN es prepara amb IP fixa. L'Active Directory correspon al Sprint 3.
@@ -108,3 +108,21 @@ Dos fets observats durant la instal·lació que confirmen el disseny de la DMZ:
 ![WEB-01: hostname, whoami i adreces](../../img/sprint-2/web-01-hostname-whoami-adreces.png)
 
 *WEB-01: `hostname` = `web-01`, `whoami` = `batoi` i IP 172.16.36.10/24 a `enp0s3`.*
+
+### Instal·lació de PT-TEC01 (14/12/2026)
+
+L'instal·lador gràfic de Linux Mint (idioma English, teclat Spanish) es va fer amb el teclat, perquè la consola d'VirtualBox no permet clicar des del nostre script. Decisions: sense còdecs multimèdia (no hi ha Internet), **Erase disk and install Linux Mint** sobre el disc virtual de 25 GB, nom `batoi`, equip `pt-tec01`, usuari `batoi` i inici de sessió amb contrasenya (sense accés automàtic).
+
+![PT-TEC01: tipus d'instal·lació](../../img/sprint-2/pt-tec01-instalador-tipus.png)
+
+*L'instal·lador no detecta cap altre sistema operatiu al disc virtual i proposa esborrar-lo.*
+
+![PT-TEC01: instal·lació completa](../../img/sprint-2/pt-tec01-instalacio-completa.png)
+
+*Final de la instal·lació de Mint.*
+
+![PT-TEC01: pantalla de login](../../img/sprint-2/pt-tec01-login.png)
+
+*Després de reiniciar i expulsar la ISO, el sistema arrenca al login amb el nom `pt-tec01` i l'usuari `batoi`.*
+
+**Resultat verificat:** amb la sessió iniciada, `hostname` = `pt-tec01` i `whoami` = `batoi` (captura a [05](05-dhcp.md)). La zona horària va quedar a New York perquè l'instal·lador només permet triar-la amb ratolí; no afecta el treball i es registra a [07](07-seguiment-incidencies.md).
