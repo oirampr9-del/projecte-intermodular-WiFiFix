@@ -1,6 +1,6 @@
 # Sprint 2 · 01 - Pla d'intervenció
 
-> **Esborrany del 16 de novembre de 2026.** Aquest document és la planificació que fem abans d'implantar res. Les dades marcades com a **Pendent** encara s'han de confirmar i cap màquina virtual està creada encara.
+> **Esborrany del 16 de novembre de 2026, revisat el 14 de desembre.** El text de les seccions 1 a 10 és la planificació que vam fer abans d'implantar res i es conserva tal qual. Les diferències amb el que s'ha fet de veritat estan a l'apartat 11. Les dades marcades com a **Pendent** no les hem pogut confirmar amb el professor.
 
 ## 1. Punt de partida
 
@@ -152,3 +152,21 @@ Utilitzem el [tauler de WiFiFix](https://trello.com/b/AtTTwzrK/projecte-intermod
 - [Manual de VirtualBox: xarxes internes i NAT](https://www.virtualbox.org/manual/topics/networkingdetails.html).
 - [Ubuntu Server: configuració de xarxa amb netplan](https://documentation.ubuntu.com/server/explanation/networking/configuring-networks/).
 - [Documentació de Kea DHCP](https://kea.readthedocs.io/).
+
+## 11. Revisió: què ha canviat respecte al pla (14/12/2026)
+
+Les cinc VMs estan creades i instal·lades, i les xarxes, el DHCP i les proves de connectivitat funcionen ([document 06](06-proves-connectivitat.md)). Les diferències amb el que preveia aquest pla són:
+
+| Previst | Real | Motiu |
+|---|---|---|
+| PC-ADM amb Windows 11 | **Windows 10 22H2 Pro** (BIOS) | La ISO de Windows 11 25H2 no arrenca a VirtualBox 7.2.16: error `0xc000000d` en UEFI i `0x80070001 - 0x4002C` en BIOS, tot i desactivar Secure Boot i reiniciar la NVRAM. **Pendent de comunicar al professorat** ([document 07](07-seguiment-incidencies.md)) |
+| SRV-COM amb 1 GB de RAM | **2 GB** | L'instal·lador d'Ubuntu va morir per falta de memòria (OOM) amb 1 GB |
+| WEB-01 amb 1 GB | Instal·lat amb 2 GB i després reduït a **1 GB**; funciona amb 1 GB | Mateix problema de l'instal·lador; un cop instal·lat no cal més |
+| Mario instal·la tres VMs al seu PC i les exporta en OVA | Les cinc VMs s'han creat directament a l'amfitrió (PC de Ferran) | No ha calgut exportar ni importar res; cada VM té les seues MAC pròpies, sense repetides |
+| PT-TEC01 amb Linux Mint 22.x | Linux Mint 22.3 | Versió de la ISO disponible |
+| WEB-01 i SRV-COM amb Ubuntu Server 24.04 LTS | Ubuntu Server 24.04.5 | Versió de la ISO disponible |
+| Sense confirmar | El DHCP no anuncia DNS; SRV-COM no fa NAT per als clients | Decisió per al Sprint 2; el DNS corporatiu serà en el Sprint 3 |
+
+**Seguiment dels permisos de l'apartat 6:** continuen sense resposta del professor les versions de SO, les llicències d'avaluació de Windows i l'ús del PC de Ferran com a amfitrió. L'estat del repositori (privat o públic) i l'accés del professorat s'han de comprovar abans del lliurament.
+
+**Recursos finals:** SRV-COM 2 GB, SRV-LAN 3 GB, PC-ADM 4 GB, PT-TEC01 2 GB i WEB-01 1 GB. Amb les cinc encegades queden pocs GB lliures a l'amfitrió, així que per a cada prova només s'han engegat les màquines necessàries.

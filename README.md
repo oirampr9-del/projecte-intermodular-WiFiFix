@@ -56,4 +56,6 @@ Corregit l'organigrama vigent (sis persones i ruta SVG), justificats els preus i
 - [06 · Proves de connectivitat](docs/sprint-2/06-proves-connectivitat.md)
 - [07 · Seguiment i incidències](docs/sprint-2/07-seguiment-incidencies.md)
 
+Resum: cinc màquines virtuals (SRV-COM, SRV-LAN, PC-ADM, PT-TEC01 i WEB-01) en dues xarxes internes, LAN `192.168.36.0/24` i DMZ `172.16.36.0/24`, amb SRV-COM com a encaminador i servidor DHCP (Kea) de la LAN. PC-ADM és Windows 10 en lloc de Windows 11 perquè la ISO de Windows 11 no arrenca a VirtualBox; està explicat als documents 02 i 07. Les captures són a `img/sprint-2/`. No es pugen ISO, discos de VM ni contrasenyes.
+
 [Tauler de Trello de WiFiFix](https://trello.com/b/AtTTwzrK/projecte-intermodular-wififix)
